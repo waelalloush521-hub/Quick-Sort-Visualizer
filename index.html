@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Quick Sort Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Quick Sort Visualizer</h1>
+      <p class="sub">محاكاة تفاعلية لخوارزمية الترتيب السريع</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="row">
+        <label for="customInput">Custom array (comma separated):</label>
+        <input id="customInput" placeholder="enter numbers array" />
+        <button id="setArray" class="btn">Set Array</button>
+      </div>
+
+      <div class="row">
+        <label for="randSize">Random array size:</label>
+        <input id="randSize" type="number" min="2" max="80" value="20" aria-label="Random array size" title="Random array size" />
+        <button id="generate" class="btn">Generate Random</button>
+      </div>
+
+      <div class="row">
+        <label for="speed">Animation speed (ms per step): <span id="speedLabel">200</span> ms</label>
+        <input id="speed" type="range" min="10" max="1000" value="200" aria-label="Animation speed" title="Animation speed (ms per step)" />
+      </div>
+
+      <div class="row actions">
+        <button id="start" class="btn primary">Start</button>
+        <button id="pause" class="btn">Pause</button>
+        <button id="resume" class="btn">Resume</button>
+        <button id="reset" class="btn">Reset</button>
+      </div>
+
+      <div class="info">
+        <div>Algorithm time: <span id="algoTime">-</span> ms</div>
+        <div>Visualization time: <span id="vizTime">-</span> ms</div>
+      </div>
+    </section>
+
+    <section class="array-displays">
+      <div id="inputDisplay" class="display"></div>
+      <div id="resultDisplay" class="display"></div>
+    </section>
+
+    <section class="visual">
+      <div id="arrayContainer" class="array" aria-live="polite"></div>
+
+      <aside class="panel">
+        <h3>Execution Steps</h3>
+        <div id="steps" class="steps" aria-live="polite"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Displays pivot (orange), swapped (red), and sorted (green). Built with HTML/CSS/Vanilla JS.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
